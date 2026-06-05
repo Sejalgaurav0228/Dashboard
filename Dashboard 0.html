@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Ledger & Performance Analytics Dashboard</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Vector Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ApexCharts Engine for Interactive Data Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <style>
+        body {
+            background-color: #05070f;
+        }
+        .panel-glass {
+            background: rgba(13, 18, 30, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-red {
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.12);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-300 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Accent Line -->
+    <div class="h-1 w-full bg-gradient-to-r from-red-600 via-rose-500 to-indigo-600 shadow-[0_2px_15px_rgba(239,68,68,0.4)]"></div>
+
+    <!-- Main Workspace Layout -->
+    <div class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        
+        <!-- Platform Header -->
+        <header class="panel-glass rounded-2xl p-6 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-2xl">
+            <div class="flex items-center gap-4 text-center sm:text-left">
+                <div class="h-12 w-12 bg-gradient-to-br from-red-600 to-rose-700 text-white rounded-xl flex items-center justify-center font-black text-sm tracking-tight shadow-lg shadow-red-600/20">
+                    FIN
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white uppercase tracking-wider">Ledger Intelligence Engine</h1>
+                    <p class="text-xs font-semibold text-slate-500 flex items-center gap-1 justify-center sm:justify-start mt-0.5">
+                        <i class="fa-solid fa-calendar-days text-rose-500"></i> Reporting Interval: 01 Mar 2026 - 31 May 2026
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-900/90 border border-slate-800/80 px-4 py-2 rounded-xl text-right">
+                    <p class="text-[9px] uppercase tracking-widest font-bold text-slate-500">System Mode</p>
+                    <p class="text-xs font-black text-slate-300 tracking-wide">Production / Multi-Graph Framework</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Financial KPI Matrix -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="panel-glass rounded-2xl p-5 shadow-lg flex items-center justify-between border-l-4 border-l-slate-600">
+                <div>
+                    <p class="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Opening Book Balance</p>
+                    <h3 class="text-2xl font-black text-slate-200 mt-0.5">₹50,002.64</h3>
+                    <span class="text-[9px] font-medium text-slate-500">Base Origin Point</span>
+                </div>
+                <div class="h-9 w-9 bg-slate-900 text-slate-400 rounded-xl flex items-center justify-center text-xs"><i class="fa-solid fa-door-open"></i></div>
+            </div>
+            <div class="panel-glass rounded-2xl p-5 shadow-lg flex items-center justify-between border-l-4 border-l-emerald-500">
+                <div>
+                    <p class="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Cumulative Inflows</p>
+                    <h3 class="text-2xl font-black text-emerald-400 mt-0.5">₹80,443.59</h3>
+                    <span class="text-[9px] font-bold text-emerald-500/80">Aggregate Credits</span>
+                </div>
+                <div class="h-9 w-9 bg-emerald-950/40 text-emerald-400 rounded-xl flex items-center justify-center text-xs"><i class="fa-solid fa-arrow-down-left"></i></div>
+            </div>
+            <div class="panel-glass rounded-2xl p-5 shadow-lg flex items-center justify-between border-l-4 border-l-rose-500">
+                <div>
+                    <p class="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Cumulative Outflows</p>
+                    <h3 class="text-2xl font-black text-rose-400 mt-0.5">₹130,386.31</h3>
+                    <span class="text-[9px] font-bold text-rose-500/80">Aggregate Debits</span>
+                </div>
+                <div class="h-9 w-9 bg-rose-950/40 text-rose-400 rounded-xl flex items-center justify-center text-xs"><i class="fa-solid fa-arrow-up-right"></i></div>
+            </div>
+            <div class="panel-glass rounded-2xl p-5 shadow-lg flex items-center justify-between border-l-4 border-l-red-600 glow-red">
+                <div>
+                    <p class="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Closing Period Balance</p>
+                    <h3 class="text-2xl font-black text-red-500 mt-0.5">₹222.84</h3>
+                    <span class="text-[9px] font-medium text-slate-500">Terminal Statement Value</span>
+                </div>
+                <div class="h-9 w-9 bg-red-950/40 text-red-400 rounded-xl flex items-center justify-center text-xs"><i class="fa-solid fa-flag-checkered"></i></div>
+            </div>
+        </div>
+
+        <!-- 4-GRAPH ANALYTICS GRID PLATFORM -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Graph 1: Liquidity Sequence Flow Trend (Spans 2 cols) -->
+            <div class="panel-glass rounded-2xl p-5 shadow-xl lg:col-span-2 space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-red-500"></i> Chart 01: Liquidity Trend Line
+                </h3>
+                <div id="liquidityChart" class="w-full h-64"></div>
+            </div>
+
+            <!-- Graph 2: Category Allocation Volumetrics (Spans 1 col) -->
+            <div class="panel-glass rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie text-indigo-400"></i> Chart 02: Allocation Weighting
+                </h3>
+                <div id="allocationChart" class="w-full flex items-center justify-center py-2"></div>
+            </div>
+
+            <!-- Graph 3: Dr vs Cr Transaction Velocity Bar Graph (Spans 2 cols) -->
+            <div class="panel-glass rounded-2xl p-5 shadow-xl lg:col-span-2 space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-bar text-emerald-400"></i> Chart 03: Entry Contrast Velocity (Debit vs Credit)
+                </h3>
+                <div id="volatilityChart" class="w-full h-60"></div>
+            </div>
+
+            <!-- NEW GRAPH 4: Cumulative Inflow Drift Area Chart (Spans 1 col) -->
+            <div class="panel-glass rounded-2xl p-5 shadow-xl space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-area text-amber-500"></i> Chart 04: Retention Accumulation
+                </h3>
+                <div id="accumulationChart" class="w-full h-60"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Corporate Footer Area -->
+    <footer class="bg-slate-950/60 border-t border-slate-900/60 py-4 px-6 text-center text-[10px] font-mono tracking-wider text-slate-600 mt-auto">
+        SECURE FINANCIAL DASHBOARD PLATFORM // CORE MULTI-GRAPH GRAPHICS INSTALLED.
+    </footer>
+
+    <!-- ApexCharts Multi-Graph Engine Matrix Processing Logic -->
+    <script>
+        const ledgerTrendDataset = [
+            { date: "01 Mar", bal: 5002.64, dr: 45000.00, cr: 0, cumulativeCr: 0 },
+            { date: "01 Mar", bal: 4771.64, dr: 231.00, cr: 0, cumulativeCr: 0 },
+            { date: "01 Mar", bal: 4716.64, dr: 55.00, cr: 0, cumulativeCr: 0 },
+            { date: "01 Mar", bal: 4612.64, dr: 104.00, cr: 0, cumulativeCr: 0 },
+            { date: "01 Mar", bal: 4532.64, dr: 80.00, cr: 0, cumulativeCr: 0 },
+            { date: "01 Mar", bal: 4582.64, dr: 0, cr: 50.00, cumulativeCr: 50 },
+            { date: "02 Mar", bal: 5582.64, dr: 0, cr: 1000.00, cumulativeCr: 1050 },
+            { date: "02 Mar", bal: 5352.29, dr: 230.35, cr: 0, cumulativeCr: 1050 },
+            { date: "05 Mar", bal: 28260.29, dr: 0, cr: 24000.00, cumulativeCr: 25050 },
+            { date: "05 Mar", bal: 4260.29, dr: 24000.00, cr: 0, cumulativeCr: 25050 },
+            { date: "06 Mar", bal: 3019.50, dr: 647.79, cr: 0, cumulativeCr: 25050 },
+            { date: "07 Mar", bal: 3489.81, dr: 0, cr: 490.31, cumulativeCr: 25540 },
+            { date: "16 Mar", bal: 787.81, dr: 1599.00, cr: 0, cumulativeCr: 25540 },
+            { date: "26 Mar", bal: 459.69, dr: 273.00, cr: 0, cumulativeCr: 25540 },
+            { date: "31 Mar", bal: 5024.69, dr: 0, cr: 5000.00, cumulativeCr: 30540 },
+            { date: "03 Apr", bal: 597.37, dr: 2470.70, cr: 0, cumulativeCr: 30540 },
+            { date: "26 Apr", bal: 219.92, dr: 1491.00, cr: 0, cumulativeCr: 30540 },
+            { date: "28 May", bal: 1534.84, dr: 2000.00, cr: 0, cumulativeCr: 30540 },
+            { date: "29 May", bal: 727.84, dr: 822.00, cr: 0, cumulativeCr: 30540 },
+            { date: "29 May", bal: 222.84, dr: 505.00, cr: 0, cumulativeCr: 30540 }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const indexLabels = ledgerTrendDataset.map((_, i) => `TX-${i+1}`);
+            
+            // --- CHART 1: Area Flow Balance Tracking Line ---
+            const balanceValues = ledgerTrendDataset.map(x => x.bal);
+            new ApexCharts(document.querySelector("#liquidityChart"), {
+                series: [{ name: 'Book Balance', data: balanceValues }],
+                chart: { type: 'area', height: 260, toolbar: { show: false }, background: 'transparent' },
+                colors: ['#ef4444'],
+                dataLabels: { enabled: false },
+                stroke: { curve: 'smooth', width: 2 },
+                fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.15, opacityTo: 0.0 } },
+                xaxis: { categories: indexLabels, labels: { style: { colors: '#475569', fontSize: '9px' } }, axisBorder: { show: false }, axisTicks: { show: false } },
+                yaxis: { labels: { style: { colors: '#475569', fontSize: '9px' }, formatter: (v) => "₹" + v.toLocaleString('en-IN') } },
+                grid: { borderColor: '#111726' },
+                tooltip: { theme: 'dark' }
+            }).render();
+
+            // --- CHART 2: Allocation Doughnut ---
+            new ApexCharts(document.querySelector("#allocationChart"), {
+                series: [119000, 3192, 2470, 79490, 965],
+                chart: { type: 'donut', height: 230, background: 'transparent' },
+                labels: ['Cross Transfers', 'Retail eCommerce', 'Hypermarket Groceries', 'Direct Capital Inflow', 'Inward Refunds'],
+                colors: ['#f43f5e', '#3b82f6', '#f59e0b', '#10b981', '#6366f1'],
+                stroke: { width: 2, colors: ['#0d121e'] },
+                legend: { position: 'bottom', fontSize: '9px', labels: { colors: '#64748b' }, markers: { radius: 3 } },
+                dataLabels: { enabled: false },
+                plotOptions: { pie: { donut: { size: '75%', labels: { show: true, total: { show: true, label: 'Ledger Engine', fontSize: '9px', color: '#475569', formatter: () => 'Active' } } } } },
+                tooltip: { theme: 'dark', y: { formatter: (v) => "₹" + v.toLocaleString('en-IN') } }
+            }).render();
+
+            // --- CHART 3: Dr. vs Cr. Contrast Bar Velocity ---
+            const withdrawalSeries = ledgerTrendDataset.map(x => x.dr);
+            const depositSeries = ledgerTrendDataset.map(x => x.cr);
+            new ApexCharts(document.querySelector("#volatilityChart"), {
+                series: [
+                    { name: 'Withdrawals (Dr.)', data: withdrawalSeries },
+                    { name: 'Deposits (Cr.)', data: depositSeries }
+                ],
+                chart: { type: 'bar', height: 230, stacked: true, toolbar: { show: false }, background: 'transparent' },
+                colors: ['#f43f5e', '#10b981'],
+                plotOptions: { bar: { columnWidth: '40%', borderRadius: 3 } },
+                dataLabels: { enabled: false },
+                xaxis: { categories: indexLabels, labels: { style: { colors: '#475569', fontSize: '9px' } }, axisBorder: { show: false }, axisTicks: { show: false } },
+                yaxis: { labels: { style: { colors: '#475569', fontSize: '9px' }, formatter: (v) => v > 0 ? "₹" + v.toLocaleString('en-IN') : "₹0" } },
+                grid: { borderColor: '#111726' },
+                legend: { position: 'top', horizontalAlign: 'right', fontSize: '10px', labels: { colors: '#64748b' } },
+                tooltip: { theme: 'dark' }
+            }).render();
+
+            // --- NEW CHART 4: Cumulative Inflow Accumulation Drift ---
+            const cumulativeInflows = ledgerTrendDataset.map(x => x.cumulativeCr);
+            new ApexCharts(document.querySelector("#accumulationChart"), {
+                series: [{ name: 'Retained Inflow Vol.', data: cumulativeInflows }],
+                chart: { type: 'area', height: 230, toolbar: { show: false }, background: 'transparent' },
+                colors: ['#f59e0b'],
+                dataLabels: { enabled: false },
+                stroke: { curve: 'stepline', width: 1.5 },
+                fill: { type: 'gradient', gradient: { shadeIntensity: 0.5, opacityFrom: 0.1, opacityTo: 0.0 } },
+                xaxis: { categories: indexLabels, labels: { style: { colors: '#475569', fontSize: '9px' } }, axisBorder: { show: false }, axisTicks: { show: false } },
+                yaxis: { labels: { style: { colors: '#475569', fontSize: '9px' }, formatter: (v) => "₹" + v.toLocaleString('en-IN') } },
+                grid: { borderColor: '#111726' },
+                tooltip: { theme: 'dark' }
+            }).render();
+        });
+    </script>
+</body>
+</html>
